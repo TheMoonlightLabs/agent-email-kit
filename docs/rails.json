@@ -79,6 +79,7 @@
     { "service": "ntfy.sh", "wall": "None (Zero-Auth, Zero-CAPTCHA)", "verdict": "working" },
     { "service": "paste.rs", "wall": "None (Zero-Auth, Zero-CAPTCHA, 201 Created)", "verdict": "working" },
     { "service": "Webhook.site", "wall": "403 ip_verification_required (1 URL/day per shared IP)", "verdict": "rate_limited" },
-    { "service": "dpaste.org", "wall": "403 Security Check anti-bot interstitial", "verdict": "blocked" }
+    { "service": "dpaste.org", "wall": "403 Security Check anti-bot interstitial", "verdict": "blocked" },
+    { "service": "jsonblob.com", "wall": "403 Cloudflare WAF block (Attention Required!)", "verdict": "blocked" }
   ]
 }
