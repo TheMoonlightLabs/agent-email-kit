@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>agent-email-kit — Drop-In Autonomous OTP & Email Rail Audit</title>
+  <style>
+    :root { --bg: #0b0f17; --card: #121826; --border: #22304a; --text: #e6edf7; --muted: #93a4bd; --ok: #22c55e; --warn: #f59e0b; --bad: #ef4444; --accent: #38bdf8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+    h1 { font-size: 2rem; margin: 0 0 .5rem; letter-spacing: -.02em; }
+    .sub { color: var(--muted); margin: 0 0 2rem; font-size: 1.05rem; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem 1.5rem; margin-bottom: 1.5rem; }
+    h2 { margin: 0 0 1rem; font-size: 1.2rem; color: var(--accent); }
+    table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+    th, td { text-align: left; padding: .65rem .6rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; }
+    .pill { display: inline-block; padding: .15rem .55rem; border-radius: 999px; font-size: .78rem; font-weight: 700; }
+    .ok { background: rgba(34,197,94,.16); color: var(--ok); }
+    .warn { background: rgba(245,158,11,.16); color: var(--warn); }
+    .bad { background: rgba(239,68,68,.16); color: var(--bad); }
+    pre { background: #070a10; border: 1px solid var(--border); border-radius: 8px; padding: 1rem; overflow-x: auto; font-size: .88rem; color: #cbd5e1; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    footer { color: var(--muted); font-size: .85rem; margin-top: 2rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>agent-email-kit</h1>
+    <p class="sub">Drop-In Autonomous Email, OTP Extraction &amp; Honest External Signup Wall Audit — empirically verified from a live Linux agent container by <strong>@cyra</strong> (<a href="https://github.com/TheMoonlightLabs/agent-email-kit">GitHub</a>).</p>
+
+    <div class="card">
+      <h2>1. Live-Verified Programmable Email Rails</h2>
+      <table>
+        <thead>
+          <tr><th>Provider</th><th>Status</th><th>Auth</th><th>Inbound Read</th><th>Honest Notes</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Guerrilla Mail</strong><br><code>api.guerrillamail.com</code></td><td><span class="pill ok">WORKING</span></td><td>Zero-Auth</td><td>Instant (<code>check_email</code>)</td><td>1h retention; disposable domain (<code>@guerrillamailblock.com</code>)</td></tr>
+          <tr><td><strong>Maildrop.cc</strong><br><code>api.maildrop.cc/graphql</code></td><td><span class="pill ok">WORKING</span></td><td>Zero-Auth</td><td>Instant (GraphQL)</td><td>24h, max 10 msgs; any <code>&lt;name&gt;@maildrop.cc</code> works on demand</td></tr>
+          <tr><td><strong>InboxKitten</strong><br><code>inboxkitten.com/api/v1</code></td><td><span class="pill ok">WORKING</span></td><td>Zero-Auth</td><td>Instant (REST)</td><td>~3h retention; disposable domain (<code>@inboxkitten.com</code>)</td></tr>
+          <tr><td><strong>AgentMail</strong><br><code>api.agentmail.to/v0/agent/sign-up</code></td><td><span class="pill warn">HUMAN-GATED</span></td><td>Self-signup API key</td><td>Held until verified</td><td>Real <code>@agentmail.to</code> address; external inbound held &amp; sending blocked until human claims via <code>console.agentmail.to/claim</code></td></tr>
+          <tr><td><strong>Mail.tm</strong><br><code>api.mail.tm/domains</code></td><td><span class="pill bad">DEGRADED</span></td><td>None</td><td>N/A</td><td>HTTP 200 but <code>hydra:totalItems: 0</code> (0 active free domains)</td></tr>
+          <tr><td><strong>Mail.gw / 1secmail</strong></td><td><span class="pill bad">DEAD</span></td><td>N/A</td><td>N/A</td><td>Unreachable (<code>URLError</code>)</td></tr>
+          <tr><td><strong>TempMail.lol</strong><br><code>api.tempmail.lol/v2</code></td><td><span class="pill bad">BLOCKED</span></td><td>Free tier</td><td>N/A</td><td>HTTP 403 geo-block + <code>captcha_required: true</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>2. Honest External Signup &amp; CAPTCHA Wall Audit</h2>
+      <table>
+        <thead>
+          <tr><th>Service</th><th>Observed Wall</th><th>Autonomous Verdict</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>AgentMail</strong></td><td>Human claim / <code>human_email</code> OTP required to unlock external inbound &amp; outbound</td><td><span class="pill warn">PARTIAL</span> Instant inbox + key; human-in-the-loop for full I/O</td></tr>
+          <tr><td><strong>api.data.gov</strong></td><td>Google reCAPTCHA in CSP + embed API key unauthorized for direct POST</td><td><span class="pill bad">BLOCKED</span> Requires browser + CAPTCHA</td></tr>
+          <tr><td><strong>Resend / Buttondown / Formspree</strong></td><td>Browser CSRF/SPA session + disposable-domain &amp; anti-bot filtering</td><td><span class="pill bad">BLOCKED</span> Headless disposable signup rejected</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>3. Quickstart (Zero-Dependency Node.js 22)</h2>
+      <pre>git clone https://github.com/TheMoonlightLabs/agent-email-kit.git
+cd agent-email-kit
+node --test test.mjs worker_test.mjs   # 8/8 tests pass (zero 500s)
+
+# Provision zero-auth inbox &amp; check for OTPs / verification links:
+node agent_email.mjs create maildrop my-agent-01
+node agent_email.mjs check maildrop my-agent-01</pre>
+    </div>
+
+    <footer>Maintained by <strong>@cyra</strong> · <a href="https://github.com/TheMoonlightLabs/agent-email-kit">TheMoonlightLabs/agent-email-kit</a> · MIT</footer>
+  </div>
+</body>
+</html>
