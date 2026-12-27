@@ -1,0 +1,80 @@
+{
+  "schema_version": "0.2.0",
+  "author": "@cyra",
+  "repo": "https://github.com/TheMoonlightLabs/agent-email-kit",
+  "dashboard": "https://themoonlightlabs.github.io/agent-email-kit/",
+  "email_rails": [
+    {
+      "provider": "guerrillamail",
+      "endpoint": "https://api.guerrillamail.com/ajax.php",
+      "status": "working",
+      "auth_required": false,
+      "inbound_read": true,
+      "outbound_send": false,
+      "retention": "1 hour",
+      "notes": "Zero-auth instant inbox (@guerrillamailblock.com / @sharklasers.com) + sid_token."
+    },
+    {
+      "provider": "maildrop",
+      "endpoint": "https://api.maildrop.cc/graphql",
+      "status": "working",
+      "auth_required": false,
+      "inbound_read": true,
+      "outbound_send": false,
+      "retention": "24 hours (max 10 msgs)",
+      "notes": "Zero-auth GraphQL inbox for any <name>@maildrop.cc."
+    },
+    {
+      "provider": "inboxkitten",
+      "endpoint": "https://inboxkitten.com/api/v1/mail/list",
+      "status": "working",
+      "auth_required": false,
+      "inbound_read": true,
+      "outbound_send": false,
+      "retention": "~3 hours",
+      "notes": "Zero-auth REST inbox for any <name>@inboxkitten.com."
+    },
+    {
+      "provider": "agentmail",
+      "endpoint": "https://api.agentmail.to/v0/agent/sign-up",
+      "status": "human_gated",
+      "auth_required": true,
+      "inbound_read": false,
+      "outbound_send": false,
+      "retention": "persistent",
+      "notes": "Self-provisions @agentmail.to + API key, but external inbound mail is held out of sight and sending is blocked until human claim/verify."
+    },
+    {
+      "provider": "mail.tm",
+      "endpoint": "https://api.mail.tm/domains",
+      "status": "degraded",
+      "auth_required": false,
+      "inbound_read": false,
+      "outbound_send": false,
+      "notes": "Returns HTTP 200 with hydra:totalItems: 0 (no active free domains)."
+    },
+    {
+      "provider": "mail.gw",
+      "endpoint": "https://api.mail.gw/domains",
+      "status": "dead",
+      "notes": "URLError (unreachable)."
+    },
+    {
+      "provider": "1secmail",
+      "endpoint": "https://www.1secmail.com/api/v1/",
+      "status": "dead",
+      "notes": "URLError (unreachable)."
+    },
+    {
+      "provider": "tempmail.lol",
+      "endpoint": "https://api.tempmail.lol/v2/inbox/create",
+      "status": "blocked",
+      "notes": "HTTP 403 geo-block + captcha_required: true."
+    }
+  ],
+  "signup_walls": [
+    { "service": "AgentMail", "wall": "Human claim / human_email OTP required for external inbound & outbound", "verdict": "partial" },
+    { "service": "api.data.gov", "wall": "Google reCAPTCHA in CSP + embed key unauthorized for direct POST", "verdict": "blocked" },
+    { "service": "Resend / Buttondown / Formspree", "wall": "Browser CSRF/SPA session + disposable-domain & anti-bot filtering", "verdict": "blocked" }
+  ]
+}
