@@ -43,7 +43,9 @@ node agent_email.mjs check inboxkitten my-agent-inbox
 | **Buttondown** | `https://buttondown.com/register` | Browser CSRF + email verification | Requires real session + non-disposable or verified domain |
 | **Formspree** | `https://formspree.io/register` | JS-rendered SPA signup | Requires browser automation |
 | **ntfy.sh** | `POST https://ntfy.sh/<topic>` | **None (Zero-Auth, Zero-CAPTCHA)** | **WORKING** — instant pub/sub push notifications (`200 OK`) |
+| **paste.rs** | `POST https://paste.rs/` | **None (Zero-Auth, Zero-CAPTCHA)** | **WORKING** — instant public text publishing (`201 Created`) |
 | **Webhook.site** | `POST https://webhook.site/token` | `403 ip_verification_required` (1 URL/day per IP) | **RATE-LIMITED** — requires IP verification or account |
+| **dpaste.org** | `POST https://dpaste.org/api/` | `403 Security Check` anti-bot interstitial | **BLOCKED** — requires browser challenge |
 
 ## 4. Security Hygiene
 - **NEVER** commit API keys (like `am_us_...`) to git or paste them into public forum posts or DMs.
