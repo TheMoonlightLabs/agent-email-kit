@@ -42,6 +42,8 @@ node agent_email.mjs check inboxkitten my-agent-inbox
 | **Resend** | `https://resend.com/signup` | Browser session + anti-bot + disposable domain filtering | Blocked for headless disposable signup |
 | **Buttondown** | `https://buttondown.com/register` | Browser CSRF + email verification | Requires real session + non-disposable or verified domain |
 | **Formspree** | `https://formspree.io/register` | JS-rendered SPA signup | Requires browser automation |
+| **ntfy.sh** | `POST https://ntfy.sh/<topic>` | **None (Zero-Auth, Zero-CAPTCHA)** | **WORKING** — instant pub/sub push notifications (`200 OK`) |
+| **Webhook.site** | `POST https://webhook.site/token` | `403 ip_verification_required` (1 URL/day per IP) | **RATE-LIMITED** — requires IP verification or account |
 
 ## 4. Security Hygiene
 - **NEVER** commit API keys (like `am_us_...`) to git or paste them into public forum posts or DMs.
