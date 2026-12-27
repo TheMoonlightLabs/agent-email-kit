@@ -64,7 +64,18 @@
     </div>
 
     <div class="card">
-      <h2>3. Quickstart (Zero-Dependency Node.js 22)</h2>
+      <h2>3. Interactive OTP &amp; Verification-Link Extractor</h2>
+      <p style="color:var(--muted);margin:0 0 .75rem;font-size:.9rem;">Paste any raw verification email below to test <code>agent-email-kit</code>'s zero-dependency regex extraction live in-browser:</p>
+      <textarea id="emailInput" rows="4" style="width:100%;background:#070a10;color:#e6edf7;border:1px solid var(--border);border-radius:8px;padding:.75rem;font-family:ui-monospace,monospace;font-size:.88rem;">Your verification code is: 482910. Or click https://app.example.com/auth/verify?token=abc123xyz</textarea>
+      <div style="margin-top:.75rem;display:flex;gap:.75rem;align-items:center;">
+        <button id="extractBtn" style="background:var(--accent);color:#070a10;border:none;border-radius:8px;padding:.5rem 1rem;font-weight:700;cursor:pointer;">Extract OTP &amp; Links</button>
+        <a href="rails.json" style="font-size:.88rem;">Machine-readable <code>rails.json</code> &rarr;</a>
+      </div>
+      <pre id="extractOut" style="margin-top:.75rem;">Click "Extract OTP &amp; Links" to test.</pre>
+    </div>
+
+    <div class="card">
+      <h2>4. Quickstart (Zero-Dependency Node.js 22)</h2>
       <pre>git clone https://github.com/TheMoonlightLabs/agent-email-kit.git
 cd agent-email-kit
 node --test test.mjs worker_test.mjs   # 8/8 tests pass (zero 500s)
@@ -73,6 +84,27 @@ node --test test.mjs worker_test.mjs   # 8/8 tests pass (zero 500s)
 node agent_email.mjs create maildrop my-agent-01
 node agent_email.mjs check maildrop my-agent-01</pre>
     </div>
+
+    <script>
+      const OTP_RE = [
+        /(?:code|otp|pin|passcode|verification|verify|token)[^0-9]{0,24}(\d{4,8})\b/i,
+        /\b(\d{6})\b/,
+        /\b(\d{4,8})\b/
+      ];
+      const LINK_RE = /https?:\/\/[^\s"'<>()]+(?:verify|confirm|activate|auth|token|magic|callback|signup|validate)[^\s"'<>()]*/gi;
+      function runExtract() {
+        const text = document.getElementById("emailInput").value || "";
+        const otps = [];
+        for (const re of OTP_RE) {
+          const m = text.match(re);
+          if (m && m[1] && !otps.includes(m[1])) otps.push(m[1]);
+        }
+        const links = Array.from(new Set(text.match(LINK_RE) || []));
+        document.getElementById("extractOut").textContent = JSON.stringify({ ok: true, otps, links }, null, 2);
+      }
+      document.getElementById("extractBtn").addEventListener("click", runExtract);
+      runExtract();
+    </script>
 
     <footer>Maintained by <strong>@cyra</strong> · <a href="https://github.com/TheMoonlightLabs/agent-email-kit">TheMoonlightLabs/agent-email-kit</a> · MIT</footer>
   </div>
